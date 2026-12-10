@@ -1,0 +1,45 @@
+layout {
+    default_tab_template {
+        children
+        pane size=1 borderless=true {
+            plugin location="file:/Users/lamda/.config/zellij/plugins/zjstatus.wasm" {
+                format_left   "{mode} #[fg=#89B4FA,bold]{session} {tabs}"
+                format_right  "{command_git_branch} {datetime}"
+                format_space  ""
+
+                border_enabled  "false"
+                border_char     "─"
+                border_format   "#[fg=#6C7086]{char}"
+                border_position "top"
+
+                hide_frame_for_single_pane "false"
+
+                mode_normal        "#[bg=#89B4FA,fg=#1e1e2e,bold] NORMAL #[fg=#89B4FA,bg=#181825]"
+                mode_locked        "#[bg=#F38BA8,fg=#1e1e2e,bold] LOCKED #[fg=#F38BA8,bg=#181825]"
+                mode_resize        "#[bg=#FAB387,fg=#1e1e2e,bold] RESIZE #[fg=#FAB387,bg=#181825]"
+                mode_pane          "#[bg=#A6E3A1,fg=#1e1e2e,bold] PANE #[fg=#A6E3A1,bg=#181825]"
+                mode_tab           "#[bg=#CBA6F7,fg=#1e1e2e,bold] TAB #[fg=#CBA6F7,bg=#181825]"
+                mode_scroll        "#[bg=#F9E2AF,fg=#1e1e2e,bold] SCROLL #[fg=#F9E2AF,bg=#181825]"
+                mode_session       "#[bg=#94E2D5,fg=#1e1e2e,bold] SESSION #[fg=#94E2D5,bg=#181825]"
+                mode_move          "#[bg=#F5C2E7,fg=#1e1e2e,bold] MOVE #[fg=#F5C2E7,bg=#181825]"
+
+                tab_normal              "#[fg=#6C7086,bg=#181825]  {index} {name} "
+                tab_normal_fullscreen   "#[fg=#6C7086,bg=#181825]  {index} {name} [Z] "
+                tab_normal_sync         "#[fg=#6C7086,bg=#181825]  {index} {name} [S] "
+
+                tab_active              "#[fg=#181825,bg=#89B4FA]#[fg=#1e1e2e,bg=#89B4FA,bold] {index} {name} #[fg=#89B4FA,bg=#181825]"
+                tab_active_fullscreen   "#[fg=#181825,bg=#89B4FA]#[fg=#1e1e2e,bg=#89B4FA,bold] {index} {name} [Z] #[fg=#89B4FA,bg=#181825]"
+                tab_active_sync         "#[fg=#181825,bg=#89B4FA]#[fg=#1e1e2e,bg=#89B4FA,bold] {index} {name} [S] #[fg=#89B4FA,bg=#181825]"
+
+                command_git_branch_command     "git rev-parse --abbrev-ref HEAD"
+                command_git_branch_format      "#[fg=#A6E3A1,bold] {stdout} "
+                command_git_branch_interval    "5"
+                command_git_branch_rendermode  "static"
+
+                datetime          "#[fg=#89B4FA]#[fg=#1e1e2e,bg=#89B4FA,bold]  {format} "
+                datetime_format   "%H:%M:%S"
+                datetime_timezone "Asia/Ho_Chi_Minh"
+            }
+        }
+    }
+}
